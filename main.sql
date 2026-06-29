@@ -84,3 +84,130 @@ CREATE TABLE "logins"(
 );
 ALTER TABLE
     "logins" ADD PRIMARY KEY("provaider_id");
+CREATE TABLE "cfps"(
+    "id" INTEGER NOT NULL,
+    "group_id" INTEGER NOT NULL,
+    "slug" VARCHAR(255) NOT NULL,
+    "name" VARCHAR(255) NOT NULL,
+    "begin" TIMESTAMP(0) WITHOUT TIME ZONE NULL,
+    "close" TIMESTAMP(0) WITHOUT TIME ZONE NULL,
+    "description" VARCHAR(255) NOT NULL,
+    "tags" VARCHAR(255) NOT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_by" INTEGER NOT NULL
+);
+ALTER TABLE
+    "cfps" ADD PRIMARY KEY("id");
+CREATE TABLE "events"(
+    "id" INTEGER NOT NULL,
+    "group_id" INTEGER NOT NULL,
+    "cfp_id" INTEGER NULL,
+    "slug" VARCHAR(255) NOT NULL,
+    "name" VARCHAR(255) NOT NULL,
+    "start" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "max_attendance" INTEGER NULL,
+    "allow_rsvp" BOOLEAN NOT NULL,
+    "description" VARCHAR(255) NOT NULL,
+    "orga_notes" VARCHAR(255) NOT NULL,
+    "orga_notes_updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "orga_notes_updated_by" INTEGER NOT NULL,
+    "venue" VARCHAR(255) NULL,
+    "talks" VARCHAR(255) NOT NULL,
+    "tags" VARCHAR(255) NOT NULL,
+    "published" TIMESTAMP(0) WITHOUT TIME ZONE NULL,
+    "meetupgroup" VARCHAR(255) NULL,
+    "meetupevent" BIGINT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "created_by" INTEGER NOT NULL,
+    "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_by" INTEGER NOT NULL,
+    "kind" VARCHAR(255) NULL
+);
+ALTER TABLE
+    "events" ADD PRIMARY KEY("id");
+CREATE TABLE "proposals"(
+    "id" INTEGER NOT NULL,
+    "talk_id" INTEGER NOT NULL,
+    "cfp_id" INTEGER NOT NULL,
+    "event_id" INTEGER NULL,
+    "status" VARCHAR(255) NOT NULL,
+    "title" VARCHAR(255) NOT NULL,
+    "duration" BIGINT NOT NULL,
+    "description" VARCHAR(255) NOT NULL,
+    "speakers" VARCHAR(255) NOT NULL,
+    "slides" VARCHAR(255) NULL,
+    "video" VARCHAR(255) NULL,
+    "tags" VARCHAR(255) NOT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "created_by" INTEGER NOT NULL,
+    "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_by" INTEGER NOT NULL,
+    "orga_tags" VARCHAR(255) NULL,
+    "message" VARCHAR(255) NULL
+);
+ALTER TABLE
+    "proposals" ADD PRIMARY KEY("id");
+CREATE TABLE "proposal_ratings"(
+    "proposal_id" INTEGER NOT NULL,
+    "grade" INTEGER NOT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "created_by" INTEGER NOT NULL
+);
+ALTER TABLE
+    "proposal_ratings" ADD PRIMARY KEY("proposal_id");
+CREATE TABLE "comments"(
+    "event_id" INTEGER NOT NULL,
+    "proposal_id" INTEGER NULL,
+    "id" VARCHAR(255) NOT NULL,
+    "kind" VARCHAR(255) NOT NULL,
+    "answers" VARCHAR(255) NOT NULL,
+    "text" VARCHAR(255) NOT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "created_by" INTEGER NOT NULL
+);
+ALTER TABLE
+    "comments" ADD PRIMARY KEY("event_id");
+CREATE TABLE "event_rsvps"(
+    "event_id" INTEGER NOT NULL,
+    "user_id" INTEGER NOT NULL,
+    "answer" VARCHAR(255) NOT NULL,
+    "answered_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL
+);
+ALTER TABLE
+    "event_rsvps" ADD PRIMARY KEY("event_id");
+CREATE TABLE "talks"(
+    "id" INTEGER NOT NULL,
+    "slug" VARCHAR(255) NOT NULL,
+    "status" VARCHAR(255) NOT NULL,
+    "title" VARCHAR(255) NOT NULL,
+    "duration" BIGINT NOT NULL,
+    "description" VARCHAR(255) NOT NULL,
+    "speakers" INTEGER NOT NULL,
+    "slides" VARCHAR(255) NOT NULL,
+    "video" VARCHAR(255) NOT NULL,
+    "tags" VARCHAR(255) NOT NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "created_by" INTEGER NOT NULL,
+    "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_by" INTEGER NOT NULL,
+    "message" VARCHAR(255) NOT NULL
+);
+ALTER TABLE
+    "talks" ADD PRIMARY KEY("id");
+CREATE TABLE "partners"(
+    "id" INTEGER NOT NULL,
+    "group_id" INTEGER NOT NULL,
+    "slug" VARCHAR(255) NOT NULL,
+    "name" VARCHAR(255) NOT NULL,
+    "notes" VARCHAR(255) NOT NULL,
+    "description" VARCHAR(255) NULL,
+    "logo" VARCHAR(255) NOT NULL,
+    "social_facebook" VARCHAR(255) NULL,
+    "created_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "created_by" INTEGER NOT NULL,
+    "updated_at" TIMESTAMP(0) WITHOUT TIME ZONE NOT NULL,
+    "updated_by" INTEGER NOT NULL
+);
+ALTER TABLE
+    "partners" ADD PRIMARY KEY("id");
